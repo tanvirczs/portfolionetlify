@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanvir Ahmed | Admission & Visa Expert</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF4D8D;
+            --secondary: #6C63FF;
+            --accent: #00D4FF;
+            --yellow: #FFD166;
+            --green: #06D6A0;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: var(--transition);
+            backdrop-filter: blur(15px);
+            background: rgba(26, 26, 46, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(26, 26, 46, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary); }
+            to { text-shadow: 0 0 20px var(--accent), 0 0 30px var(--accent); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            left: 0;
+            bottom: 0;
+            transition: width 0.5s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--accent);
+            z-index: 1001;
+        }
+
+        /* Hero Section - Fixed Layout */
+        .hero {
+            padding: 200px 0 150px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: slideInLeft 1.2s ease-out;
+            width: 100%;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--light);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 5px;
+            animation: underline 3s infinite;
+        }
+
+        @keyframes underline {
+            0%, 100% { width: 0; left: 0; }
+            50% { width: 100%; left: 0; }
+            75% { width: 0; left: 100%; }
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(255, 77, 141, 0.3) 0%, rgba(108, 99, 255, 0.1) 100%);
+            padding: 8px 15px;
+            border-radius: 10px;
+            display: inline-block;
+            border-left: 4px solid var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(255, 77, 141, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            z-index: -1;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(108, 99, 255, 0.6);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40%;
+            max-width: 500px;
+            animation: floatImage 4s ease-in-out infinite;
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-55%) rotate(5deg); }
+        }
+
+        /* Sections - Fixed Positioning */
+        section {
+            padding: 120px 0;
+            position: relative;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 80px;
+            color: var(--light);
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 8px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            animation: lineWidth 3s infinite;
+        }
+
+        @keyframes lineWidth {
+            0%, 100% { width: 150px; }
+            50% { width: 200px; }
+        }
+
+        /* Cards - Fixed Layout */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            transition: var(--transition);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 77, 141, 0.3);
+        }
+
+        /* About Section - Fixed Grid */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            width: 100%;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(45deg, rgba(255, 77, 141, 0.2), rgba(108, 99, 255, 0.2));
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--light);
+            border: 1px solid rgba(255, 77, 141, 0.3);
+            transition: var(--transition);
+            animation: tagFloat 6s infinite ease-in-out;
+            animation-delay: calc(var(--i) * 0.2s);
+        }
+
+        @keyframes tagFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+        }
+
+        /* Timeline - Fixed Positioning */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin-top: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 30px;
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid var(--dark);
+            box-shadow: 0 0 0 4px rgba(255, 77, 141, 0.3);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(255, 77, 141, 0.3); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 77, 141, 0.1); }
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 18px;
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        /* Contact Section - Fixed Grid */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            width: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            width: 100%;
+        }
+
+        .contact-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            min-width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            animation: spin 10s infinite linear;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Languages Section - Fixed Layout */
+        .languages-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .language-item {
+            text-align: center;
+            flex: 0 0 auto;
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: -1;
+            animation: floatAround 20s infinite linear;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 100px) rotate(90deg); }
+            50% { transform: translate(0, 200px) rotate(180deg); }
+            75% { transform: translate(-100px, 100px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Footer - Fixed Layout */
+        footer {
+            background: linear-gradient(45deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            transform: scale(0);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover::before {
+            transform: scale(1);
+        }
+
+        .social-links a i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 77, 141, 0.4);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 14px;
+            opacity: 0.7;
+            width: 100%;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            z-index: 1001;
+            transition: width 0.2s ease;
+        }
+
+        /* Responsive Design - Fixed */
+        @media (max-width: 1100px) {
+            .hero-image {
+                display: none;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .btn {
+                margin-left: auto;
+                margin-right: auto;
+                display: block;
+                width: fit-content;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: rgba(26, 26, 46, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+                gap: 40px;
+                z-index: 1000;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hero {
+                padding: 180px 0 100px;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+                text-align: center;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .languages-container {
+                gap: 30px;
+            }
+            
+            .timeline {
+                padding-left: 20px;
+            }
+            
+            .timeline-item::before {
+                left: -30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .contact-icon {
+                margin: 0 auto;
+            }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Text alignment utilities */
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-left {
+            text-align: left;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .d-block {
+            display: block;
+        }
+        
+        .d-flex {
+            display: flex;
+        }
+        
+        .justify-center {
+            justify-content: center;
+        }
+        
+        .align-center {
+            align-items: center;
+        }
+        
+        .w-100 {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation" id="bgAnimation"></div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">TANVIR AHMED</a>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#education">Education</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="text-left">Admission & Visa <span>Support Executive</span></h1>
+                <p class="text-left">Detail-oriented and motivated graduate seeking an <span class="highlight">entry-level role in student admissions and visa processing</span>. Experienced in client communication, documentation handling, international coordination, and deadline-driven workflows.</p>
+                <p class="text-left">Adept at supporting students throughout application processes with a client-focused mindset and strong organizational skills.</p>
+                <a href="#contact" class="btn">Get In Touch <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image">
+                <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FF4D8D;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#6C63FF;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00D4FF;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <path d="M300,100 C400,50 500,150 500,300 C500,450 400,500 300,500 C200,500 100,450 100,300 C100,150 200,50 300,100 Z" fill="url(#heroGrad)" opacity="0.8" filter="url(#glow)"/>
+                    <circle cx="300" cy="300" r="180" fill="white" opacity="0.9"/>
+                    <path d="M250,270 L300,320 L370,250 L400,280 L300,380 L200,280 Z" fill="#FF4D8D"/>
+                    <circle cx="250" cy="220" r="25" fill="#6C63FF">
+                        <animate attributeName="r" values="25;30;25" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="350" cy="220" r="25" fill="#00D4FF">
+                        <animate attributeName="r" values="25;30;25" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+                    </circle>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title reveal">Professional Summary</h2>
+            <div class="about-content">
+                <div class="card reveal">
+                    <h3 style="color: var(--accent); margin-bottom: 20px; font-size: 28px; text-align: left;"><i class="fas fa-user-tie"></i> About Me</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 20px; text-align: left;">I am a motivated and detail-oriented professional with experience in project coordination, team collaboration, and client support. Skilled in MS Office, communication, and improving work processes.</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); text-align: left;">Looking to contribute to an executive-level role in a dynamic and growth-focused organization within the education consultancy sector.</p>
+                    
+                    <div class="skill-tags">
+                        <span class="skill-tag" style="--i:0">Client-Focused</span>
+                        <span class="skill-tag" style="--i:1">Detail-Oriented</span>
+                        <span class="skill-tag" style="--i:2">Organized</span>
+                        <span class="skill-tag" style="--i:3">Quick Learner</span>
+                        <span class="skill-tag" style="--i:4">Team Player</span>
+                    </div>
+                </div>
+                
+                <div class="card reveal">
+                    <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 28px; text-align: left;"><i class="fas fa-bullseye"></i> Career Objective</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 20px; text-align: left;">Seeking an entry-level position as an <strong style="color: var(--accent);">Admission Support Executive</strong>, <strong style="color: var(--accent);">Visa Processing Officer</strong>, or <strong style="color: var(--accent);">Study Abroad Counselor</strong>.</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); text-align: left;">I aim to support students in navigating the complexities of study abroad applications while ensuring compliance with admission and visa regulations.</p>
+                    
+                    <div class="skill-tags">
+                        <span class="skill-tag" style="--i:5">Admission Support</span>
+                        <span class="skill-tag" style="--i:6">Visa Processing</span>
+                        <span class="skill-tag" style="--i:7">Student Counseling</span>
+                        <span class="skill-tag" style="--i:8">Study Abroad</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title reveal">Key Skills</h2>
+            <div class="about-content">
+                <div class="card reveal">
+                    <h3 style="color: var(--green); margin-bottom: 25px; font-size: 28px; text-align: left;"><i class="fas fa-graduation-cap"></i> Study Abroad & Admission</h3>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-rocket" style="color: var(--primary); position: absolute; left: 0;"></i> Study Abroad Support
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-rocket" style="color: var(--primary); position: absolute; left: 0;"></i> Student Counseling (Basic)
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-rocket" style="color: var(--primary); position: absolute; left: 0;"></i> Admission Application Assistance
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-rocket" style="color: var(--primary); position: absolute; left: 0;"></i> Visa File Preparation & Documentation
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-rocket" style="color: var(--primary); position: absolute; left: 0;"></i> SOP & Supporting Document Coordination
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-rocket" style="color: var(--primary); position: absolute; left: 0;"></i> University / Partner Coordination
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card reveal">
+                    <h3 style="color: var(--yellow); margin-bottom: 25px; font-size: 28px; text-align: left;"><i class="fas fa-tools"></i> Technical & Professional</h3>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-star" style="color: var(--accent); position: absolute; left: 0;"></i> Client Communication & Follow-up
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-star" style="color: var(--accent); position: absolute; left: 0;"></i> Application Tracking & Reporting
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-star" style="color: var(--accent); position: absolute; left: 0;"></i> International Client Handling
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-star" style="color: var(--accent); position: absolute; left: 0;"></i> MS Word, Excel, PowerPoint
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-star" style="color: var(--accent); position: absolute; left: 0;"></i> Data Entry & Record Management
+                        </li>
+                        <li style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px; padding-left: 30px; position: relative; text-align: left;">
+                            <i class="fas fa-star" style="color: var(--accent); position: absolute; left: 0;"></i> Email & Phone Communication
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title reveal">Professional Experience</h2>
+            <div class="card reveal">
+                <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 32px; text-align: left;"><i class="fas fa-briefcase"></i> Biz Smashers (E-commerce Agency)</h3>
+                <p class="timeline-date">January 2024 – December 2024</p>
+                <p style="color: var(--accent); font-size: 22px; margin-bottom: 25px; text-align: left;"><strong>Project & Operations Manager – Local & International Projects</strong></p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <p style="color: rgba(255, 255, 255, 0.9); text-align: left;">Coordinated with <strong style="color: var(--yellow);">local and international clients</strong>, ensuring accurate information collection and timely follow-ups.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p style="color: rgba(255, 255, 255, 0.9); text-align: left;">Managed documentation, reports, and records in compliance with internal process guidelines.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p style="color: rgba(255, 255, 255, 0.9); text-align: left;">Tracked project timelines, deadlines, and client requirements—similar to admission and visa processing workflows.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p style="color: rgba(255, 255, 255, 0.9); text-align: left;">Communicated professionally with clients via email and calls to resolve queries and provide updates.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p style="color: rgba(255, 255, 255, 0.9); text-align: left;">Supported operational improvements that increased efficiency and client satisfaction.</p>
+                    </div>
+                </div>
+                
+                <p style="color: rgba(255, 255, 255, 0.9); margin-top: 25px; text-align: left;"><strong style="color: var(--green);">Transferable Skills:</strong> Client counseling, document verification, compliance-oriented workflow, deadline management.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title reveal">Education & Qualifications</h2>
+            <div class="about-content">
+                <div class="card reveal">
+                    <h3 style="color: var(--accent); margin-bottom: 15px; font-size: 28px; text-align: left;"><i class="fas fa-university"></i> Bachelor of Science in Computer Science & Engineering (CSE)</h3>
+                    <p class="timeline-date">2022 – 2026 (4th Year Running)</p>
+                    <p style="color: var(--green); font-weight: 700; margin-bottom: 15px; text-align: left;">Northern University Bangladesh, Dhaka</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); text-align: left;">Currently pursuing degree with focus on technical skills that complement administrative and client support roles.</p>
+                </div>
+                
+                <div class="card reveal">
+                    <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 28px; text-align: left;"><i class="fas fa-school"></i> Higher Secondary Certificate (HSC)</h3>
+                    <p class="timeline-date">2020</p>
+                    <p style="color: var(--green); font-weight: 700; margin-bottom: 15px; text-align: left;">Ibn Taimiya School & College, Cumilla</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); text-align: left;">Completed with focus on foundational education preparing for higher studies and professional career.</p>
+                </div>
+            </div>
+            
+            <div class="card reveal" style="margin-top: 40px;">
+                <h3 style="color: var(--yellow); margin-bottom: 25px; font-size: 28px; text-align: center;"><i class="fas fa-language"></i> Languages</h3>
+                <div class="languages-container">
+                    <div class="language-item">
+                        <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: white; font-size: 32px; animation: bounce 2s infinite;">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h4 style="color: var(--light); margin-bottom: 5px; font-size: 22px; text-align: center;">Bengali</h4>
+                        <p style="color: var(--accent); font-weight: 600; text-align: center;">Native</p>
+                    </div>
+                    <div class="language-item">
+                        <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--secondary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: white; font-size: 32px; animation: bounce 2s infinite; animation-delay: 0.2s;">
+                            <i class="fas fa-flag-usa"></i>
+                        </div>
+                        <h4 style="color: var(--light); margin-bottom: 5px; font-size: 22px; text-align: center;">English</h4>
+                        <p style="color: var(--accent); font-weight: 600; text-align: center;">Professional Working Proficiency</p>
+                    </div>
+                    <div class="language-item">
+                        <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--accent), var(--primary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: white; font-size: 32px; animation: bounce 2s infinite; animation-delay: 0.4s;">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h4 style="color: var(--light); margin-bottom: 5px; font-size: 22px; text-align: center;">Hindi</h4>
+                        <p style="color: var(--accent); font-weight: 600; text-align: center;">Basic Conversational</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title reveal">Contact & References</h2>
+            <div class="about-content">
+                <div class="card reveal">
+                    <h3 style="color: var(--green); margin-bottom: 30px; font-size: 28px; text-align: left;"><i class="fas fa-address-card"></i> Contact Information</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div style="text-align: left;">
+                                <h4 style="color: var(--light); font-size: 20px;">Phone</h4>
+                                <p style="color: var(--accent); font-size: 18px; font-weight: 600;">01788666769</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div style="text-align: left;">
+                                <h4 style="color: var(--light); font-size: 20px;">Email</h4>
+                                <p style="color: var(--accent); font-size: 18px; font-weight: 600;">tanvirahmedczs@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div style="text-align: left;">
+                                <h4 style="color: var(--light); font-size: 20px;">Location</h4>
+                                <p style="color: var(--accent); font-size: 18px; font-weight: 600;">Khilkhet, Dhaka, Bangladesh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card reveal">
+                    <h3 style="color: var(--primary); margin-bottom: 30px; font-size: 28px; text-align: left;"><i class="fas fa-user-check"></i> Reference</h3>
+                    <div style="padding: 20px 0;">
+                        <h4 style="color: var(--light); font-size: 24px; margin-bottom: 10px; text-align: left;">MD Foysal</h4>
+                        <p style="color: var(--accent); margin-bottom: 20px; text-align: left;">Co-Founder, Biz Smashers</p>
+                        <div style="margin-top: 15px;">
+                            <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 10px; text-align: left;"><i class="fas fa-phone" style="color: var(--primary); margin-right: 10px;"></i> 01721728108</p>
+                            <p style="color: rgba(255, 255, 255, 0.9); text-align: left;"><i class="fas fa-envelope" style="color: var(--primary); margin-right: 10px;"></i> info@bizsmashers.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card reveal" style="text-align: center; margin-top: 40px;">
+                <h3 style="color: var(--yellow); margin-bottom: 25px; font-size: 28px; text-align: center;">Target Roles</h3>
+                <div class="skill-tags" style="justify-content: center;">
+                    <span class="skill-tag" style="--i:9">Admission Support Executive</span>
+                    <span class="skill-tag" style="--i:10">Visa Processing Officer (Junior)</span>
+                    <span class="skill-tag" style="--i:11">Study Abroad Counselor (Trainee)</span>
+                    <span class="skill-tag" style="--i:12">Student Services Executive</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3 style="font-size: 36px; margin-bottom: 15px; background: linear-gradient(45deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; text-align: center;">TANVIR AHMED</h3>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 18px; text-align: center;">Admission & Visa Support Executive | Study Abroad Support Officer</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <p class="copyright">&copy; 2024 Tanvir Ahmed. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 100 + 20;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random color
+                const colors = ['rgba(255, 77, 141, 0.3)', 'rgba(108, 99, 255, 0.3)', 'rgba(0, 212, 255, 0.3)'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                // Random animation duration
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                
+                bgAnimation.appendChild(particle);
+            }
+            
+            // Create floating elements
+            for (let i = 0; i < 10; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                
+                const size = Math.random() * 200 + 50;
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                
+                const colors = ['rgba(255, 77, 141, 0.1)', 'rgba(108, 99, 255, 0.1)', 'rgba(0, 212, 255, 0.1)'];
+                element.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                
+                element.style.animationDelay = `${Math.random() * 20}s`;
+                element.style.animationDuration = `${Math.random() * 30 + 20}s`;
+                
+                document.body.appendChild(element);
+            }
+        }
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.querySelector('i').classList.toggle('fa-bars');
+            menuToggle.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        });
+        
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial call
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Bounce animation for language icons
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize everything when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+        });
+    </script>
+</body>
+</html>
